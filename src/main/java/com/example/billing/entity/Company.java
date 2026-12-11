@@ -7,75 +7,86 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 @Entity
 @Table(name = "company")
 public class Company {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "company_id")
-    private Long companyId;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "company_id")
+	private Long companyId;
 
-    @Column(name = "company_name", nullable = false)
-    private String companyName;
+	@Column(name = "company_name", nullable = false)
+	private String companyName;
 
-    @Column(name = "gstin")
-    private String gstin;
+	@Column(name = "gstin")
+	private String gstin;
 
-    @Column(name = "email")
-    private String email;
+	@Column(name = "email")
+	private String email;
 
-    @Column(name = "address")
-    private String address;
+	@Column(name = "address")
+	private String address;
 
-    @JsonIgnore
-    @OneToMany(mappedBy = "company", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Customer> customers;
+	@JsonIgnore
+	@OneToMany(mappedBy = "company", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<Customer> customers;
 
-    public Company() {
-    }
+	@OneToMany(mappedBy = "company")
+	private List<User> users;
 
-    public Long getCompanyId() {
-        return companyId;
-    }
+	public List<User> getUsers() {
+		return users;
+	}
 
-    public void setCompanyId(Long companyId) {
-        this.companyId = companyId;
-    }
+	public void setUsers(List<User> users) {
+		this.users = users;
+	}
 
-    public String getCompanyName() {
-        return companyName;
-    }
+	public Company() {
+	}
 
-    public void setCompanyName(String companyName) {
-        this.companyName = companyName;
-    }
+	public Long getCompanyId() {
+		return companyId;
+	}
 
-    public String getGstin() {
-        return gstin;
-    }
+	public void setCompanyId(Long companyId) {
+		this.companyId = companyId;
+	}
 
-    public void setGstin(String gstin) {
-        this.gstin = gstin;
-    }
+	public String getCompanyName() {
+		return companyName;
+	}
 
-    public String getEmail() {
-        return email;
-    }
+	public void setCompanyName(String companyName) {
+		this.companyName = companyName;
+	}
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+	public String getGstin() {
+		return gstin;
+	}
 
-    public String getAddress() {
-        return address;
-    }
+	public void setGstin(String gstin) {
+		this.gstin = gstin;
+	}
 
-    public void setAddress(String address) {
-        this.address = address;
-    }
+	public String getEmail() {
+		return email;
+	}
 
-    public List<Customer> getCustomers() {
-        return customers;
-    }
+	public void setEmail(String email) {
+		this.email = email;
+	}
 
-    public void setCustomers(List<Customer> customers) {
-        this.customers = customers;
-    }
+	public String getAddress() {
+		return address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
+
+	public List<Customer> getCustomers() {
+		return customers;
+	}
+
+	public void setCustomers(List<Customer> customers) {
+		this.customers = customers;
+	}
 }
